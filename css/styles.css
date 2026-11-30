@@ -105,7 +105,7 @@ a {
 }
 
 .section {
-  padding-block: 96px;
+  padding-block: 104px 120px;
 }
 
 .section--sand {
@@ -118,7 +118,7 @@ a {
   align-items: flex-end;
   justify-content: space-between;
   gap: 20px;
-  margin-bottom: 40px;
+  margin-bottom: 44px;
 }
 
 .section-eyebrow {
@@ -937,11 +937,11 @@ input[type="date"].booking-field__control::-webkit-calendar-picker-indicator {
     display: block;
     width: 100%;
     min-height: 76px;
-    margin-top: 40px;
+    margin-top: 48px;
   }
 
   #contacts {
-    padding-bottom: 44px;
+    padding-bottom: 58px;
   }
 
   .booking-bar.is-pinned,
@@ -987,7 +987,7 @@ input[type="date"].booking-field__control::-webkit-calendar-picker-indicator {
   border-radius: var(--radius-pill);
   background: #cfa474;
   color: #1c1914;
-  border: 2px solid #6b4420;
+  border: 1px solid rgba(107, 68, 32, 0.28);
   box-shadow: 0 10px 26px rgba(15, 24, 18, 0.22);
   font-size: 0.875rem;
   font-weight: 600;
@@ -1011,7 +1011,7 @@ input[type="date"].booking-field__control::-webkit-calendar-picker-indicator {
    3. СЕЗОННЫЙ БЛОК НОВЫЙ ГОД 2027 (цельный блок без лишних рамок)
    ========================================================================== */
 .ny-banner-section {
-  padding-block: 44px 12px;
+  padding-block: 64px 16px;
 }
 
 .ny-card {
@@ -1835,7 +1835,7 @@ input[type="date"].booking-field__control::-webkit-calendar-picker-indicator {
   min-height: clamp(540px, 72vh, 740px);
   display: flex;
   align-items: center;
-  padding-block: 64px;
+  padding-block: 72px 86px;
   overflow: hidden;
 }
 
@@ -2189,7 +2189,7 @@ input[type="date"].booking-field__control::-webkit-calendar-picker-indicator {
 .site-footer {
   background: var(--bg-dark);
   color: rgba(255, 255, 255, 0.78);
-  padding-block: 48px 44px;
+  padding-block: 52px 62px;
 }
 
 .footer-inner {
@@ -2825,6 +2825,10 @@ input[type="date"].booking-field__control::-webkit-calendar-picker-indicator {
     display: flex;
   }
 
+  .section--map {
+    padding-bottom: 92px;
+  }
+
   .territory-fullbleed {
     background: var(--bg-page);
   }
@@ -2882,6 +2886,10 @@ input[type="date"].booking-field__control::-webkit-calendar-picker-indicator {
 }
 
 @media (max-width: 1023px) {
+  .section {
+    padding-block: 80px 94px;
+  }
+
   .hero .hero-booking-wrap {
     display: none;
   }
@@ -2889,9 +2897,8 @@ input[type="date"].booking-field__control::-webkit-calendar-picker-indicator {
   .mobile-booking-section {
     display: block;
     background: #cfa474;
-    border-top: 2px solid #6b4420;
-    border-bottom: 2px solid #6b4420;
-    padding: 18px 0 20px;
+    border: none;
+    padding: 20px 0 24px;
     scroll-margin-top: max(148px, 19svh);
   }
 
@@ -2968,11 +2975,15 @@ input[type="date"].booking-field__control::-webkit-calendar-picker-indicator {
   }
 
   .section {
-    padding-block: 56px;
+    padding-block: 64px 78px;
+  }
+
+  .section--map {
+    padding-bottom: 78px;
   }
 
   .section-head {
-    margin-bottom: 24px;
+    margin-bottom: 26px;
   }
 
   .container {
@@ -2985,14 +2996,29 @@ input[type="date"].booking-field__control::-webkit-calendar-picker-indicator {
   }
 
   .hero {
-    min-height: clamp(430px, 68svh, 560px);
+    min-height: clamp(475px, 74svh, 615px);
     padding-top: calc(var(--header-h) + 24px);
-    padding-bottom: 18px;
+    padding-bottom: 22px;
   }
 
   .page-v2 .hero {
-    min-height: clamp(500px, 76svh, 640px);
+    min-height: clamp(545px, 82svh, 690px);
     padding-top: calc(var(--header-h) + 10px);
+  }
+
+  .hero__overlay,
+  .page-v2 .hero__overlay {
+    background: linear-gradient(
+      180deg,
+      rgba(10, 18, 24, 0.28) 0%,
+      rgba(10, 18, 24, 0.04) 42%,
+      rgba(10, 18, 24, 0.44) 100%
+    );
+  }
+
+  .hero__title,
+  .hero__subhead {
+    text-shadow: 0 2px 16px rgba(6, 12, 18, 0.52);
   }
 
   .hero__center-logo {
@@ -3029,7 +3055,7 @@ input[type="date"].booking-field__control::-webkit-calendar-picker-indicator {
 
   /* Новогодний блок на мобильном */
   .ny-banner-section {
-    padding-block: 32px 8px;
+    padding-block: 44px 14px;
   }
 
   .ny-card {
@@ -3295,7 +3321,7 @@ input[type="date"].booking-field__control::-webkit-calendar-picker-indicator {
   .philosophy-fullbleed {
     display: block;
     min-height: auto;
-    padding-block: 0 48px;
+    padding-block: 0 78px;
     background: var(--bg-page);
   }
 
@@ -3319,7 +3345,7 @@ input[type="date"].booking-field__control::-webkit-calendar-picker-indicator {
     border: none;
     border-radius: 0;
     box-shadow: none;
-    padding: 24px 0 0;
+    padding: 28px 0 0;
   }
 
   .philosophy-pillars {
@@ -3361,7 +3387,7 @@ input[type="date"].booking-field__control::-webkit-calendar-picker-indicator {
   }
 
   .site-footer {
-    padding-block: 38px 44px;
+    padding-block: 44px 54px;
   }
 
   /* Модалки как bottom-sheet на мобиле */

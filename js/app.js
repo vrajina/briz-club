@@ -154,7 +154,7 @@
       '?comments"></iframe>';
   }
 
-  // Адаптивное фоновое видео в главном баннере (обрезаем вшитую чёрную концовку с логотипом)
+  // Адаптивное фоновое видео в главном баннере (версия ?v=2 сбрасывает годовой immutable-кэш на /assets/)
   var heroVideo = document.getElementById("heroVideo");
   if (heroVideo) {
     var reducedMotionQuery = window.matchMedia ? window.matchMedia("(prefers-reduced-motion: reduce)") : null;
@@ -164,8 +164,8 @@
         heroVideo.dataset.videoMode = mode;
         heroVideo.classList.remove("is-ready");
         heroVideo.innerHTML =
-          '<source src="' + basePath + '.webm" type="video/webm">' +
-          '<source src="' + basePath + '.mp4" type="video/mp4">';
+          '<source src="' + basePath + '.webm?v=2" type="video/webm">' +
+          '<source src="' + basePath + '.mp4?v=2" type="video/mp4">';
         heroVideo.muted = true;
         heroVideo.defaultMuted = true;
         heroVideo.playsInline = true;
@@ -182,20 +182,6 @@
 
       heroVideo.addEventListener("playing", markHeroVideoReady);
       heroVideo.addEventListener("canplay", markHeroVideoReady);
-      heroVideo.addEventListener("timeupdate", function () {
-        var mode = heroVideo.dataset.videoMode === "mobile" ? "mobile" : "desktop";
-        var trimEnd = mode === "mobile" ? 12.8 : 15.7;
-        if (heroVideo.duration && isFinite(heroVideo.duration) && heroVideo.duration > 6) {
-          trimEnd = Math.min(trimEnd, heroVideo.duration - 3.35);
-        }
-        if (heroVideo.currentTime >= trimEnd) {
-          heroVideo.currentTime = 0.05;
-          var replayPromise = heroVideo.play();
-          if (replayPromise && typeof replayPromise.catch === "function") {
-            replayPromise.catch(function () {});
-          }
-        }
-      });
 
       var syncHeroVideoViewport = function () {
         var nextMode = window.innerWidth <= 767 ? "mobile" : "desktop";
