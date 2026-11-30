@@ -1,6 +1,11 @@
 # Контекст проекта для AI-агента — База отдыха «Бриз» (`briz.club`)
 
-Этот файл автоматически подхватывается AI-агентами (Antigravity, Cursor, Codex, Windsurf) при открытии репозитория. Следуй зафиксированным ниже правилам, инвариантам и карте кода.
+Этот файл автоматически подхватывается AI-агентами (**Antigravity**, Cursor, Codex, Windsurf) при открытии репозитория. Следуй зафиксированным ниже правилам, инвариантам и карте кода.
+
+> [!IMPORTANT]
+> При открытии проекта на **новом компьютере** или перед началом следующего этапа развития (`/booking`, интеграция по API с Контур.Отелем, бэкенд/админка, внутренние SEO-страницы) обязательно прочитай также:
+> - [`docs/HANDOFF.md`](docs/HANDOFF.md) — инструкция по локальному развёртыванию и переменные окружения;
+> - [`docs/CONVERSATION_HISTORY.md`](docs/CONVERSATION_HISTORY.md) — полная история переписки с заказчиком, споры и принятые продуктовые решения, сверка цен для Маргариты и план Phase 2.
 
 ## 1. Обзор проекта и доменные реквизиты
 
@@ -61,36 +66,41 @@
 
 ## 4. Навигатор по файлам и строкам
 
-### `css/styles.css` (3317 строк)
-- `1–230`: `:root` дизайн-токены (`--bg-page: #ffffff`, `--bg-sand: #f5f2eb`, `--bg-dark: #1b2c22`, `--brand-green: #385740`, `--brand-wood: #c59b6d`, шрифт `Onest` 400/500/600, `tabular-nums`, `--container-max: 1320px`, `--header-h: 84px`), типографика, кнопки (`.btn--primary`, `.btn--wood`, `.btn--outline`, `.btn--ghost-light`).
-- `231–513`: `.site-header` (верхний градиент, переход в белую плашку `.is-scrolled`, подчёркивание активного пункта `.nav-link.is-active`).
-- `514–616`: `.mobile-drawer` (выдвижное мобильное меню).
-- `617–985`: `.hero`, стили `.page-v2` (строки `668–765`), деревянная форма бронирования `.booking-bar` и десктопные состояния `.is-pinned` / `.is-docked` (`813–960`).
-- `986–1088`: `.ny-banner-section` (баннер Нового года 2027).
-- `1089–1304`: `.houses-grid`, плоские карточки `.house-card`, слайдеры `.house-slider`.
-- `1305–1482`: полноширинная Bento-галерея `.bento-gallery` (6 плиток в сетке) и поповеры `.shop-tag`.
-- `1483–1677`: `.section--map`, `.territory-fullbleed`, 9 пинов `.map-pin` и плавающая сворачиваемая легенда `.territory-floating-card`.
-- `1678–1781`: фильтры `.filter-tabs` и строки услуг `.service-row`.
-- `1782–1870`: полноширинная секция `.philosophy-fullbleed` и карточка `.philosophy-card`.
-- `1871–2028`: `.yandex-reviews-layout` (левая карточка рейтинга + живой `iframe`) и аккордеон `.faq-layout`.
-- `2029–2286`: `.contacts-split` (сплит в эстетике Чепош-Парка), `.booking-dock-spacer` и подвал `.site-footer` + `.footer-legal`.
-- `2287–2591`: `.modal`, выдача Контур.Отеля `.kontur-room-offer`, лайтбокс `#lightboxModal`, юридические тексты `.legal-doc-body`.
-- `2592–2745`: `.program-grid` и стили страницы `new-year.html`.
-- `2746–3317`: адаптивные брейкпоинты (`1280px`, `1024px`, `768px`, `480px`), мобильный bottom-sheet модалок и scroll-snap слайдеров.
+- **`index.html`** (`1107` строк) — основная главная страница (лого по центру, видео `#heroVideo`).
+- **`v1.html`** (`1102` строки) — резервная главная страница (лого слева).
+- **`new-year.html`** (`418` строк) — страница новогодних праздников и каникул.
+- **`api/kontur.js`** (`71` строка) — Vercel Serverless-прокси к `pms.frontdesk24.ru/api/online`.
 
-### `js/app.js` (1244 строки)
+### `css/styles.css` (`3431` строка)
+- `1–240`: `:root` дизайн-токены (`--bg-page: #ffffff`, `--bg-sand: #f5f2eb`, `--bg-dark: #1b2c22`, `--brand-green: #385740`, `--brand-wood: #c59b6d`, `--ny-burgundy: #5c1f28`, `--ny-gold: #e4c197`, шрифт `Onest` 400/500/600, `tabular-nums`, `--container-max: 1320px`, `--header-h: 84px`), типографика, кнопки (`.btn--primary`, `.btn--wood`, `.btn--outline`, `.btn--ghost-light`).
+- `241–530`: `.site-header` (верхний градиент, переход в белую плашку `.is-scrolled`, подчёркивание активного пункта `.nav-link.is-active`).
+- `531–625`: `.mobile-drawer` (выдвижное мобильное меню).
+- `626–1010`: `.hero`, стили `.hero__video` и `.page-v2`, деревянная форма бронирования `.booking-bar` (`#cfa474`, `border: 2px solid #6b4420`) и десктопные состояния `.is-pinned` / `.is-docked`.
+- `1011–1133`: `.ny-banner-section` (баннер Нового года 2027 в оттенке `--ny-burgundy`).
+- `1134–1349`: `.houses-grid`, карточки `.house-card` (`border: 2px solid #8f9e95`), слайдеры `.house-slider`.
+- `1350–1527`: полноширинная Bento-галерея `.bento-gallery` (6 плиток в сетке) и поповеры `.shop-tag`.
+- `1528–1722`: `.section--map`, `.territory-fullbleed`, 9 пинов `.map-pin` и плавающая сворачиваемая легенда `.territory-floating-card`.
+- `1723–1826`: фильтры `.filter-tabs` и строки услуг `.service-row`.
+- `1827–1915`: полноширинная секция `.philosophy-fullbleed` и карточка `.philosophy-card`.
+- `1916–2073`: `.yandex-reviews-layout` (левая карточка рейтинга + живой `iframe`) и аккордеон `.faq-layout`.
+- `2074–2340`: `.contacts-split` (сплит в эстетике Чепош-Парка), `.booking-dock-spacer` и подвал `.site-footer` + `.footer-legal`.
+- `2341–2630`: `.modal`, выдача Контур.Отеля `.kontur-room-offer`, лайтбокс `#lightboxModal`, юридические тексты `.legal-doc-body`.
+- `2631–2805`: `.program-grid` и стили страницы `new-year.html`.
+- `2806–3431`: адаптивные брейкпоинты (`1280px`, `1120px`, `1024px`, `768px`, `480px`), мобильный bottom-sheet модалок и scroll-snap слайдеров.
+
+### `js/app.js` (`1325` строк)
 - `8–70`: `YANDEX_ORG_ID` и встроенный каталог `KONTUR_ROOMS` (`254819`, `254820`).
-- `71–156`: `bookingState`, `syncAllBookingInputs()`, неблокирующий `fetch("/api/kontur")`, вставка `iframe` отзывов Яндекса.
-- `157–328`: `handleScroll()` — шапка `.is-scrolled`, десктопный пин/док `#heroBookingBar` (`>= 1024px`, опора на `#heroBookingSlot` и `#bookingDockSpacer`), мобильная кнопка `#mobileJumpBooking`, viewport scrollspy `resolveActiveNavHref()`.
-- `329–398`: вызов нативного календаря `showPicker()`, логика `#mobileDrawer`, подсветка карточки по `[data-house-jump]`.
-- `400–488`: слайдеры `[data-slider]` (десктоп `translateX` по парам фото; мобильный `< 768px` — нативный скролл с точным счётчиком).
-- `490–648`: шоппинг-теги `.shop-tag` и лайтбокс `galleryData` на `14` фото.
-- `650–780`: карта территории `territoryObjects` (объекты `1–9`), сворачивание списка `#territoryToggleBtn`, фильтр услуг `.filter-tab`.
-- `782–1180`: модальные окна, точный ночной расчёт `getKonturNightPrice()` и `computeRoomStay()` (будни/пт/сб, два периода декабря 2026, НГ ночь 31 дек и каникулы 1–8 янв с флагом `janClosed`), автовыбор Барн 130 при `> 5` гостях, пресеты дат `.js-date-preset`, попап характеристик `#specsModal`, копирование координат `#copyCoordsBtn`.
-- `1181–1244`: `LEGAL_DOCS` (`privacy`, `oferta`, `rules`, `consent`) и модалка `#legalModal`.
+- `71–215`: `bookingState`, `syncAllBookingInputs()`, неблокирующий `fetch("/api/kontur")`, вставка `iframe` отзывов Яндекса, адаптивный загрузчик фонового видео `#heroVideo` (`?v=2` против годового `immutable`-кэша).
+- `216–430`: `handleScroll()` — шапка `.is-scrolled`, десктопный пин/док `#heroBookingBar` (`>= 1024px`, опора на `#heroBookingSlot` и `#bookingDockSpacer`), мобильная кнопка `#mobileJumpBooking` с доводкой скролла под Telegram iOS, viewport scrollspy `resolveActiveNavHref()`.
+- `431–480`: вызов нативного календаря `showPicker()`, логика `#mobileDrawer`, подсветка карточки по `[data-house-jump]`.
+- `481–565`: слайдеры `[data-slider]` (десктоп `translateX` по парам фото; мобильный `< 768px` — нативный скролл с точным счётчиком).
+- `566–730`: шоппинг-теги `.shop-tag` и лайтбокс `galleryData` на `14` фото.
+- `731–860`: карта территории `territoryObjects` (объекты `1–9`), сворачивание списка `#territoryToggleBtn`, фильтр услуг `.filter-tab`.
+- `861–1260`: модальные окна, точный ночной расчёт `getKonturNightPrice()` и `computeRoomStay()` (будни/пт/сб, два периода декабря 2026, НГ ночь 31 дек и каникулы 1–8 янв с флагом `janClosed`), автовыбор Барн 130 при `> 5` гостях, пресеты дат `.js-date-preset`, попап характеристик `#specsModal`, копирование координат `#copyCoordsBtn`.
+- `1261–1325`: `LEGAL_DOCS` (`privacy`, `oferta`, `rules`, `consent`) и модалка `#legalModal`.
 
 ### `assets/images/` и `assets/videos/`
-- **Изображения (`assets/images/`, 23 файла):** оптимизированные фото (`hero-winter.jpg`, `aerial-winter.jpg`, `banya-chan.jpg`, `philosophy-volga-wide.jpg`, `territory-map.jpg`, `winter-active.jpg`, `real-terrace.jpg`, `house-*.jpg`, `service-*.jpg`, а также `logo-briz-white.png`, `logo-briz-green.png`, `logo-briz-mask.png`).
+- **Изображения (`assets/images/`, 24 файла):** оптимизированные фото (`hero-winter.jpg`, `aerial-winter.jpg`, `banya-chan.jpg`, `philosophy-volga-wide.jpg`, `territory-map.jpg`, `winter-active.jpg`, `real-terrace.jpg`, `house-*.jpg`, `service-*.jpg`, а также `logo-briz-white.png`, `logo-briz-green.png`, `logo-briz-mask.png`).
 - **Видео для Hero (`assets/videos/`, 4 файла):** `hero-desktop.webm`, `hero-desktop.mp4` (горизонтальный ролик) и `hero-mobile.webm`, `hero-mobile.mp4` (вертикальный ролик).
 
 ## 5. Дизайн-инварианты и принятые UX-решения (не регрессировать)
@@ -102,6 +112,8 @@
    - На резервной `v1.html` логотип в шапке не уменьшается при скролле.
    - На десктопе плашка бронирования `.booking-bar` (в Hero, `.is-pinned` и `.is-docked`) имеет ровный древесный фон `#cfa474` и чёткий тёмный `2px` бордер со всех сторон (`border: 2px solid #6b4420`), без градиента/3D-фаски; стыкуется в `#bookingDockSpacer` перед футером.
    - На мобильном (`< 1024px`) секция `#mobile-booking` заливается древесным фоном целиком во всю ширину без вложенной плашки и без внешнего `2px` бордера, скролл по кнопке `#mobileJumpBooking` учитывает динамический сдвиг шапки во встроенных браузерах (Telegram/VK на iOS), а мелкий визуальный шум на `< 768px` (`.hero__rating-badge`, `.shop-tag`, дублирующая кнопка в `#reviews`, рамка `.yandex-score-card`) убран.
+   - Карточки домов `.house-card` (Барн 70 и Барн 130) на десктопе и мобиле имеют чёткую контрастную обводку `border: 2px solid #8f9e95` (с переходом в `--brand-green` при наведении/выделении) и усиленные разделители внутри карточки.
+   - На мобильных (`< 768px`) главный баннер `.page-v2 .hero` увеличен до `clamp(545px, 82svh, 690px)`, а затемняющая маска облегчена (`0.28 -> 0.04 -> 0.44`) для лучшей видимости видео.
    - Вертикальные отступы секций выстроены асимметрично (`padding-bottom > padding-top` на десктопе, планшете и мобиле).
    - Новогодние акценты (`.ny-card` и сезонная кнопка в шапке/меню) оформлены в спокойном винно-бордовом оттенке `--ny-burgundy` (`#5c1f28`) с тёплым золотым `--ny-gold`.
    - В подвале рядом с белым логотипом нет дублирующего текста бренда/юрлица — вся юридическая строка выводится только в `.footer-legal`.
