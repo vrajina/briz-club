@@ -1144,22 +1144,27 @@ input[type="date"].booking-field__control::-webkit-calendar-picker-indicator {
 .house-card {
   background: var(--bg-card);
   border-radius: var(--radius-lg);
-  border: 1px solid var(--border-subtle);
+  border: 2px solid #8f9e95;
   overflow: hidden;
   display: flex;
   flex-direction: column;
-  transition: border-color var(--transition);
+  transition: border-color var(--transition), box-shadow var(--transition);
+}
+
+.house-card:hover {
+  border-color: var(--brand-green);
 }
 
 .house-card.is-highlighted {
   border-color: var(--brand-green);
-  box-shadow: 0 0 0 2px rgba(56, 87, 64, 0.22);
+  box-shadow: 0 0 0 3px rgba(56, 87, 64, 0.2);
 }
 
 .house-slider {
   position: relative;
   aspect-ratio: 16 / 10;
   background: var(--bg-sand);
+  border-bottom: 1px solid rgba(27, 38, 30, 0.16);
   overflow: hidden;
 }
 
@@ -1279,6 +1284,7 @@ input[type="date"].booking-field__control::-webkit-calendar-picker-indicator {
   color: var(--text-main);
   padding: 4px 10px;
   border-radius: 6px;
+  border: 1px solid rgba(27, 38, 30, 0.18);
   font-size: 0.8125rem;
   font-weight: 500;
   white-space: nowrap;
@@ -1318,7 +1324,7 @@ input[type="date"].booking-field__control::-webkit-calendar-picker-indicator {
 .house-card__footer {
   margin-top: auto;
   padding-top: 18px;
-  border-top: 1px solid var(--border-subtle);
+  border-top: 1px solid rgba(27, 38, 30, 0.22);
   display: flex;
   align-items: center;
   justify-content: space-between;
